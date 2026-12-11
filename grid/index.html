@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid · Nikhil Radosevich</title>
+<meta name="description" content="Place brands and people on a two-axis map, then export your grid.">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/grid/style.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="wordmark" href="/">Nikhil Radosevich</a>
+    <span class="studio">Grid</span>
+    <span id="saved" class="saved"><i></i>Saved locally</span>
+    <button class="export primary" id="export"><i data-icon="download"></i>Export PNG</button>
+  </div>
+</header>
+<main class="layout">
+<div class="workbench">
+  <div class="board-toolbar">
+    <span class="canvas-label"><i data-icon="canvas"></i>Canvas</span>
+    <div class="view-controls" aria-label="Canvas display">
+      <button id="grid" aria-pressed="true"><i data-icon="grid"></i>Grid</button>
+      <button id="names" aria-pressed="true"><i data-icon="tag"></i>Labels</button>
+    </div>
+  </div>
+  <section class="board" id="board" aria-label="Map canvas">
+    <div class="board-head"><div class="title-line"><h1 class="title-field"><span id="title-measure" aria-hidden="true"></span><textarea id="chart-title" aria-label="Map title" rows="1" maxlength="70" placeholder="Untitled map"></textarea></h1><button class="icon-button" id="edit-title" aria-label="Edit map title"><i data-icon="pencil"></i></button></div></div>
+    <div class="plot"><svg id="chart" role="group" aria-label="Interactive positioning map"></svg><div id="plot-fields"></div></div>
+  </section>
+  <div class="board-foot"><i data-icon="move"></i><span>Drag to position</span><span class="foot-divider"></span><i data-icon="pencil"></i><span>Click text to edit</span></div>
+</div>
+<aside class="side" aria-label="Map tools">
+<div class="tabs"><button id="brands-tab" aria-pressed="true"><i data-icon="layers"></i>Brands</button><button id="people-tab" aria-pressed="false"><i data-icon="person"></i>People</button><button id="axes-tab" aria-pressed="false"><i data-icon="sliders"></i>Axes</button></div>
+<div id="library">
+<div class="block"><h2>Brand library</h2>
+<div class="search-wrap"><i data-icon="search"></i><input id="search" aria-label="Search companies" placeholder="Search companies…" type="search" maxlength="100" autocomplete="off"></div>
+<div id="search-results" aria-live="polite"></div>
+</div>
+<div class="block list-block"><div class="section-head"><h3>Brands on this map</h3><span id="count"></span></div><div id="brand-list"></div></div>
+</div>
+<div id="people-library" hidden>
+<div class="block"><h2>People search</h2>
+<form id="people-form" class="search-wrap"><input id="people-query" aria-label="Search people" placeholder="Name, role, or company…" type="search" minlength="2" maxlength="200" required autocomplete="off"><button type="submit" aria-label="Run people search"><i data-icon="search"></i></button></form>
+<div id="people-results" aria-live="polite"></div></div>
+<div class="block list-block"><div class="section-head"><h3>People on this map</h3><span id="people-count"></span></div><div id="people-list"></div></div>
+</div>
+<div id="settings" class="block" hidden><h2>Map settings</h2><div id="fields"></div></div>
+<div class="powered"><i class="context-symbol" aria-hidden="true">✳</i>Data by <strong>Context.dev</strong></div>
+</aside>
+</main>
+<dialog id="picker"><div class="dialog-head"><div><div class="eyebrow" id="picker-type">BRAND ARTWORK</div><h2 id="pick-title"></h2></div><button id="close-picker" class="icon-button" aria-label="Close dialog"><i data-icon="close"></i></button></div><div id="pick-body"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script type="module" src="/grid/app.js"></script>
+</body></html>
