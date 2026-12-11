@@ -4,6 +4,24 @@ import { realpath, stat } from 'node:fs/promises';
 import { extname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// The deployed Replit checkout already has a static server for the portfolio.
+const staticPort = Number(process.env.PORTFOLIO_STATIC_PORT || 0);
+function forwardToPortfolio(req, res) {
+  const upstream = http.request({
+    hostname: '127.0.0.1', port: staticPort, method: req.method,
+    path: req.url, headers: req.headers,
+  }, response => {
+    res.writeHead(response.statusCode, response.headers);
+    response.on('error', () => res.destroy()).pipe(res);
+  });
+  upstream.on('error', () => {
+    if (res.headersSent) return res.destroy();
+    res.writeHead(503);
+    res.end('Portfolio is starting. Please try again.');
+  });
+  res.on('close', () => upstream.destroy());
+  req.pipe(upstream);
+}
 const siteDir = fileURLToPath(new URL('.', import.meta.url));
 const cache = new Map();
 const inflight = new Map();
@@ -137,6 +155,10 @@ const server = http.createServer(async (req,res) => {
       }
       res.writeHead(200,{'Content-Type':type,'Cache-Control':'public, max-age=86400','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; sandbox",'X-Content-Type-Options':'nosniff'});
       return res.end(Buffer.concat(chunks));
+    }
+    if (staticPort && url.pathname !== '/grid' && !url.pathname.startsWith('/grid/')) {
+      if (url.pathname === '/server.mjs') throw problem(404,'File not found.');
+      return forwardToPortfolio(req, res);
     }
     await serveSite(url.pathname, req, res);
   } catch (e) {
